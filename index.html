@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marilee Cordova | FTA</title>
+  <meta name="description" content="Helping self-directed traders stop guessing & start understanding." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Questrial&family=Quicksand:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:         #0e1310;
+      --surface:    #141c15;
+      --surface-2:  #1a2519;
+      --border:     rgba(255,255,255,0.07);
+      --border-g:   rgba(27,107,42,0.35);
+
+      --green:      #1B6B2A;
+      --green-dark: #0F4A1A;
+      --green-mid:  #2F4A31;
+      --green-glow: rgba(27,107,42,0.15);
+
+      --gold:       #FCC55B;
+      --gold-muted: #e8b84a;
+
+      --beige:      #D9CEBD;
+      --beige-lt:   #EDE8E0;
+      --muted:      #7a8c7c;
+
+      --radius: 14px;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--beige);
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 500;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 52px 20px 72px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 940px;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    /* ── LEFT PANEL ── */
+    .profile {
+      position: sticky;
+      top: 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+    }
+
+    /* Logo */
+    .fta-logo {
+      object-fit: contain;
+      opacity: 0.9;
+    }
+
+    /* Avatar */
+    .avatar-wrap {
+      position: relative;
+      width: 136px;
+      height: 136px;
+    }
+
+    .avatar-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+      background: conic-gradient(var(--green) 0deg, var(--gold) 120deg, var(--green-dark) 240deg, var(--green) 360deg);
+      z-index: 0;
+    }
+
+    .avatar {
+      position: relative;
+      z-index: 1;
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 3px solid var(--bg);
+    }
+
+    .avatar-placeholder {
+      position: relative;
+      z-index: 1;
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 3px solid var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      font-weight: 700;
+      color: var(--green);
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .profile-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 600;
+      font-style: italic;
+      letter-spacing: 0.01em;
+      line-height: 1.15;
+      color: var(--beige-lt);
+    }
+
+    .profile-brand {
+      font-family: 'Questrial', sans-serif;
+      font-size: 0.67rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-top: 4px;
+    }
+
+    .profile-tagline {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 210px;
+      font-weight: 500;
+    }
+
+    .socials {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .socials a {
+      color: var(--muted);
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+    }
+
+    .socials a:hover { color: var(--gold); }
+    .socials svg { width: 20px; height: 20px; }
+
+    .divider {
+      width: 36px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-g), transparent);
+    }
+
+    .mission {
+      max-width: 230px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      font-style: italic;
+      color: #a8b8aa;
+      line-height: 1.7;
+    }
+
+    .mission strong {
+      color: var(--gold);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .fta-logo-divider {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* ── RIGHT PANEL ── */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-top: 4px;
+    }
+
+    .card {
+      background: var(--beige-lt);
+      border: 1px solid rgba(217,206,189,0.25);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .card:hover {
+      border-color: var(--beige);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    }
+
+    .card-bar {
+      height: 3px;
+    }
+
+    .bar-green { background: linear-gradient(90deg, var(--green), var(--green-mid) 60%, transparent); }
+    .bar-gold  { background: linear-gradient(90deg, var(--gold), var(--gold-muted) 60%, transparent); }
+
+    .card-inner {
+      padding: 26px 30px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-label {
+      font-family: 'Questrial', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+
+    .card-label-gold { color: var(--gold-muted); }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.25;
+      color: #1a1a1a;
+    }
+
+    .card-desc {
+      font-size: 0.82rem;
+      color: #555;
+      line-height: 1.7;
+      font-weight: 500;
+    }
+
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      width: fit-content;
+      text-decoration: none;
+      font-family: 'Questrial', sans-serif;
+    }
+
+    .cta-green {
+      background: var(--green);
+      color: var(--beige-lt);
+    }
+
+    .cta-green:hover { background: #23873a; }
+
+    .cta-gold {
+      background: var(--green-dark);
+      color: var(--beige-lt);
+    }
+
+    .cta-gold:hover { background: var(--green); }
+
+    .cta-outline {
+      background: transparent;
+      color: var(--green-dark);
+      border: 1px solid rgba(15,74,26,0.4);
+    }
+
+    .cta-outline:hover {
+      background: rgba(15,74,26,0.08);
+      border-color: var(--green-dark);
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 680px) {
+      body { padding: 36px 16px 60px; }
+
+      .page {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        max-width: 480px;
+      }
+
+      .profile { position: static; }
+
+      .card-inner { padding: 20px 22px 24px; }
+
+      .card-title { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- LEFT: Profile -->
+    <aside class="profile">
+      <div class="avatar-wrap">
+        <img class="avatar" src="profile.jpg" alt="Marilee Cordova"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="avatar-placeholder" style="display:none;">MC</div>
+      </div>
+
+      <div>
+        <div class="profile-name">Marilee Cordova</div>
+        <div class="profile-brand">Foundational Trading Academy</div>
+      </div>
+
+      <div class="profile-tagline">
+        Helping self-directed traders stop guessing &amp; start understanding
+      </div>
+
+      <div class="socials">
+        <!-- Instagram -->
+        <a href="https://instagram.com/marileegrace" target="_blank" rel="noopener" title="@marileegrace">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+        <!-- TikTok -->
+        <a href="https://tiktok.com/@marilee.cordova" target="_blank" rel="noopener" title="@marilee.cordova">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.77a4.85 4.85 0 01-1.01-.08z"/>
+          </svg>
+        </a>
+        <!-- Substack -->
+        <a href="https://substack.com/@marileecordova" target="_blank" rel="noopener" title="Substack">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="divider"></div>
+
+      <img class="fta-logo" src="logo.png" alt="FTA" style="width:72px;height:72px;" onerror="this.style.display='none'" />
+
+      <p class="mission">
+        You don't need more tips — you need a foundation that connects macro, charts, and execution.
+      </p>
+    </aside>
+
+    <!-- RIGHT: Cards -->
+    <main class="cards">
+
+      <!-- Card 1: FTA Community -->
+      <a class="card" href="https://fta-landing-page.onrender.com" target="_blank" rel="noopener">
+        <div class="card-bar bar-green"></div>
+        <div class="card-inner">
+          <span class="card-label">Community</span>
+          <div class="card-title">Foundational Trading Academy</div>
+          <div class="card-desc">Real foundations. Real strategies. Real confidence. Learn to read the markets — not just follow someone else's calls.</div>
+          <span class="card-cta cta-green">Join the Community →</span>
+        </div>
+      </a>
+
+      <!-- Card 2: Masterclass -->
+      <a class="card" href="https://fta-masterclass.onrender.com" target="_blank" rel="noopener">
+        <div class="card-bar bar-gold"></div>
+        <div class="card-inner">
+          <span class="card-label card-label-gold">Masterclass · $37</span>
+          <div class="card-title">Stop Staring at Charts. Start Reading Them.</div>
+          <div class="card-desc">One framework. Complete clarity. Six core skills — macro context, support &amp; resistance, multi-timeframe analysis, and trade thesis — connected into one repeatable system.</div>
+          <span class="card-cta cta-gold">Get the Masterclass →</span>
+        </div>
+      </a>
+
+      <!-- Card 3: Substack -->
+      <a class="card" href="https://substack.com/@marileecordova" target="_blank" rel="noopener">
+        <div class="card-bar bar-green"></div>
+        <div class="card-inner">
+          <span class="card-label">Newsletter</span>
+          <div class="card-title">Weekly Market Analysis</div>
+          <div class="card-desc">Macro breakdowns, chart reads, and trader education — written to help you think clearly about the market so you can make your own calls.</div>
+          <span class="card-cta cta-outline">Subscribe →</span>
+        </div>
+      </a>
+
+    </main>
+  </div>
+</body>
+</html>
