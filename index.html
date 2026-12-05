@@ -45,7 +45,7 @@
     body {
       display: flex;
       justify-content: center;
-      padding: 52px 20px 72px;
+      padding: 34px 20px 34px;
     }
 
     .page {
@@ -60,7 +60,7 @@
     /* ── LEFT PANEL ── */
     .profile {
       position: sticky;
-      top: 52px;
+      top: 34px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -196,8 +196,10 @@
     .cards {
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      padding-top: 4px;
+      gap: 11px;
+      padding-top: 2px;
+      justify-content: center;
+      min-height: 100%;
     }
 
     .card {
@@ -226,11 +228,17 @@
     .bar-gold  { background: linear-gradient(90deg, var(--gold), var(--gold-muted) 60%, transparent); }
 
     .card-inner {
-      padding: 26px 30px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      padding: 15px 22px 16px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      column-gap: 18px;
+      row-gap: 3px;
     }
+    .card-label { grid-column: 1; }
+    .card-title { grid-column: 1; }
+    .card-desc  { grid-column: 1; }
+    .card-cta   { grid-column: 2; grid-row: 1 / span 3; }
 
     .card-label {
       font-family: 'Questrial', sans-serif;
@@ -245,17 +253,17 @@
 
     .card-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
+      font-size: 1.22rem;
       font-weight: 600;
       font-style: italic;
-      line-height: 1.25;
+      line-height: 1.2;
       color: #1a1a1a;
     }
 
     .card-desc {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: #4a4a4a;
-      line-height: 1.7;
+      line-height: 1.45;
       font-weight: 500;
     }
 
@@ -263,8 +271,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-top: 8px;
-      padding: 10px 22px;
+      margin-top: 0;
+      padding: 10px 18px;
+      white-space: nowrap;
       border-radius: 8px;
       font-size: 0.78rem;
       font-weight: 700;
@@ -325,19 +334,30 @@
 
     /* ── MOBILE ── */
     @media (max-width: 680px) {
-      body { padding: 36px 16px 60px; }
+      body { padding: 14px 14px 16px; }
 
       .page {
         grid-template-columns: 1fr;
-        gap: 36px;
+        gap: 16px;
         max-width: 480px;
       }
 
-      .profile { position: static; }
+      .profile { position: static; gap: 8px; }
 
-      .card-inner { padding: 20px 22px 24px; }
+      .avatar-wrap, .avatar { width: 74px; height: 92px; }
+      .profile-name { font-size: 1.5rem; }
+      .profile-tagline { font-size: 0.9rem; max-width: 330px; line-height: 1.5; }
+      .mission, .fta-logo, .divider { display: none; }
 
-      .card-title { font-size: 1.2rem; }
+      .cards { gap: 8px; min-height: 0; }
+      .card-inner { padding: 12px 15px 13px; column-gap: 12px; }
+      .card-title { font-size: 1.1rem; }
+      .card-desc { font-size: 0.84rem; }
+      .card-cta { padding: 9px 13px; font-size: 0.7rem; }
+    }
+
+    @media (max-width: 400px) {
+      .card-desc { display: none; }
     }
   </style>
 </head>
@@ -402,7 +422,7 @@
         <div class="card-inner">
           <span class="card-label card-label-gold">Masterclass · Free</span>
           <div class="card-title">Stop Staring at Charts. Start Reading Them.</div>
-          <div class="card-desc">One framework. Complete clarity. Six core skills — macro context, support &amp; resistance, multi-timeframe analysis, and trade thesis — connected into one repeatable system.</div>
+          <div class="card-desc">The full market-reading framework, start to finish.</div>
           <span class="card-cta cta-gold">Get Free Access →</span>
         </div>
       </a>
@@ -413,7 +433,7 @@
         <div class="card-inner">
           <span class="card-label">Newsletter · $25/mo</span>
           <div class="card-title">Weekly Macro Market Breakdown</div>
-          <div class="card-desc">Macro breakdowns, chart reads, and trader education — written to help you think clearly about the market so you can make your own calls.</div>
+          <div class="card-desc">Macro, charts, and what I'm watching — every week.</div>
           <span class="card-cta cta-outline">Subscribe →</span>
         </div>
       </a>
@@ -424,7 +444,7 @@
         <div class="card-inner">
           <span class="card-label" style="color:#5c6a5d;">Mini-Masterclass · $97</span>
           <div class="card-title">What the Yield Curve Is Telling You.</div>
-          <div class="card-desc">The 2Y, the 10Y, and the spread between them — what each one actually measures, what moves it, and how to read the curve before it shows up in stocks.</div>
+          <div class="card-desc">The 2Y, the 10Y, and the spread between them.</div>
           <span class="card-cta cta-soon">Coming Soon</span>
         </div>
       </div>
@@ -435,7 +455,7 @@
         <div class="card-inner">
           <span class="card-label">Membership · $300/mo</span>
           <div class="card-title">Osmosis</div>
-          <div class="card-desc">Weekly market overview call, Office Hours, Support Calls, and the community — learn in the live room, every week, with the full tool library included.</div>
+          <div class="card-desc">Live weekly calls, Office Hours, and the community.</div>
           <span class="card-cta cta-green">See What's Inside →</span>
         </div>
       </a>
@@ -446,7 +466,7 @@
         <div class="card-inner">
           <span class="card-label card-label-gold">Work With Me · 1:1</span>
           <div class="card-title">Game Plan Call</div>
-          <div class="card-desc">Apply for a call and we'll map out where you actually are, what's missing, and whether working together one-on-one makes sense for you right now.</div>
+          <div class="card-desc">Apply, and we'll map out your next step together.</div>
           <span class="card-cta cta-gold">Apply Now →</span>
         </div>
       </a>
