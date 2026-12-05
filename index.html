@@ -28,7 +28,7 @@
 
       --beige: #D9CEBD;
       --beige-lt: #EDE8E0;
-      --muted: #7a8c7c;
+      --muted: #9fb3a1;
 
       --radius: 14px;
     }
@@ -120,7 +120,7 @@
 
     .profile-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.65rem;
+      font-size: 1.85rem;
       font-weight: 600;
       font-style: italic;
       letter-spacing: 0.01em;
@@ -130,18 +130,19 @@
 
     .profile-brand {
       font-family: 'Questrial', sans-serif;
-      font-size: 0.67rem;
-      letter-spacing: 0.18em;
+      font-size: 0.75rem;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
-      color: var(--green);
-      margin-top: 4px;
+      color: #3f9450;
+      margin-top: 5px;
+      white-space: nowrap;
     }
 
     .profile-tagline {
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.65;
-      max-width: 210px;
+      font-size: 0.97rem;
+      color: #b9c9bb;
+      line-height: 1.6;
+      max-width: 245px;
       font-weight: 500;
     }
 
@@ -159,7 +160,8 @@
     }
 
     .socials a:hover { color: var(--gold); }
-    .socials svg { width: 20px; height: 20px; }
+    .socials a { color: #9fb3a1; }
+    .socials svg { width: 23px; height: 23px; }
 
     .divider {
       width: 36px;
@@ -168,13 +170,13 @@
     }
 
     .mission {
-      max-width: 230px;
+      max-width: 250px;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.1rem;
+      font-size: 1.3rem;
       font-weight: 400;
       font-style: italic;
-      color: #a8b8aa;
-      line-height: 1.7;
+      color: #c4d3c6;
+      line-height: 1.65;
     }
 
     .mission strong {
@@ -251,8 +253,8 @@
     }
 
     .card-desc {
-      font-size: 0.82rem;
-      color: #555;
+      font-size: 0.9rem;
+      color: #4a4a4a;
       line-height: 1.7;
       font-weight: 500;
     }
@@ -297,6 +299,28 @@
     .cta-outline:hover {
       background: rgba(15,74,26,0.08);
       border-color: var(--green-dark);
+    }
+
+    /* ── COMING SOON ── */
+    .card.is-soon {
+      cursor: default;
+      background: #e3ddd2;
+      border-style: dashed;
+      border-color: rgba(217,206,189,0.4);
+    }
+
+    .card.is-soon:hover {
+      transform: none;
+      box-shadow: none;
+      border-color: rgba(217,206,189,0.4);
+    }
+
+    .bar-soon { background: linear-gradient(90deg, #9aa89b, rgba(154,168,155,0.3) 60%, transparent); }
+
+    .cta-soon {
+      background: transparent;
+      color: #5c6a5d;
+      border: 1px dashed rgba(92,106,93,0.5);
     }
 
     /* ── MOBILE ── */
@@ -372,18 +396,7 @@
     <!-- RIGHT: Cards -->
     <main class="cards">
 
-      <!-- Card 1: FTA Community -->
-      <a class="card" href="https://fta-landing-page.onrender.com" target="_blank" rel="noopener">
-        <div class="card-bar bar-green"></div>
-        <div class="card-inner">
-          <span class="card-label">Community</span>
-          <div class="card-title">Foundational Trading Academy</div>
-          <div class="card-desc">Real foundations. Real strategies. Real confidence. Learn to read the markets — not just follow someone else's calls.</div>
-          <span class="card-cta cta-green">Join the Community →</span>
-        </div>
-      </a>
-
-      <!-- Card 2: Masterclass -->
+      <!-- 1. Free Masterclass -->
       <a class="card" href="https://fta-masterclass.onrender.com" target="_blank" rel="noopener">
         <div class="card-bar bar-gold"></div>
         <div class="card-inner">
@@ -394,25 +407,47 @@
         </div>
       </a>
 
-      <!-- Card 3: Options Masterclass -->
-      <a class="card" href="https://fta-options-masterclass.onrender.com" target="_blank" rel="noopener">
-        <div class="card-bar bar-gold"></div>
-        <div class="card-inner">
-          <span class="card-label card-label-gold">Masterclass · $67</span>
-          <div class="card-title">Trade Options Without Guessing.</div>
-          <div class="card-desc">Greeks, pricing, payoffs, and the option chain — every concept paired with live, draggable charts. Plus a live calculator you plug your own contract into, and a fillable companion workbook.</div>
-          <span class="card-cta cta-gold">Get the Options Masterclass →</span>
-        </div>
-      </a>
-
-      <!-- Card 4: Substack -->
+      <!-- 2. Substack -->
       <a class="card" href="https://substack.com/@marileecordova" target="_blank" rel="noopener">
         <div class="card-bar bar-green"></div>
         <div class="card-inner">
-          <span class="card-label">Newsletter</span>
+          <span class="card-label">Newsletter · Free</span>
           <div class="card-title">Weekly Market Analysis</div>
           <div class="card-desc">Macro breakdowns, chart reads, and trader education — written to help you think clearly about the market so you can make your own calls.</div>
           <span class="card-cta cta-outline">Subscribe →</span>
+        </div>
+      </a>
+
+      <!-- 3. Yield Curve Mini-Masterclass (not built yet) -->
+      <div class="card is-soon">
+        <div class="card-bar bar-soon"></div>
+        <div class="card-inner">
+          <span class="card-label" style="color:#5c6a5d;">Mini-Masterclass · $97</span>
+          <div class="card-title">What the Yield Curve Is Telling You.</div>
+          <div class="card-desc">The 2Y, the 10Y, and the spread between them — what each one actually measures, what moves it, and how to read the curve before it shows up in stocks.</div>
+          <span class="card-cta cta-soon">Coming Soon</span>
+        </div>
+      </div>
+
+      <!-- 4. Osmosis membership -->
+      <a class="card" href="https://fta-landing-page.onrender.com/osmosis/" target="_blank" rel="noopener">
+        <div class="card-bar bar-green"></div>
+        <div class="card-inner">
+          <span class="card-label">Membership · $300/mo</span>
+          <div class="card-title">Osmosis</div>
+          <div class="card-desc">Weekly market overview call, Office Hours, Support Calls, and the community — learn in the live room, every week, with the full tool library included.</div>
+          <span class="card-cta cta-green">See What's Inside →</span>
+        </div>
+      </a>
+
+      <!-- 5. Game Plan Call application -->
+      <a class="card" href="https://forms.clickup.com/90151690995/f/2kyqb8qk-1555/2LAUG5YW6MOMT775FN" target="_blank" rel="noopener">
+        <div class="card-bar bar-gold"></div>
+        <div class="card-inner">
+          <span class="card-label card-label-gold">Work With Me · 1:1</span>
+          <div class="card-title">Game Plan Call</div>
+          <div class="card-desc">Apply for a call and we'll map out where you actually are, what's missing, and whether working together one-on-one makes sense for you right now.</div>
+          <span class="card-cta cta-gold">Apply Now →</span>
         </div>
       </a>
 
